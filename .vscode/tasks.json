@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "typescript",
+			"tsconfig": "../../../../../D:/iti/Es6/Day4/mahara_task/tsconfig.json",
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build",
+			"label": "tsc: build - ../../../../../D:/iti/Es6/Day4/mahara_task/tsconfig.json"
+		}
+	]
+}

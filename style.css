@@ -1,0 +1,67 @@
+body {
+    background: url(assets/stocksnap-constellations-2609647_1920.jpg) no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+#content {
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+}
+.custom-progress {
+    height: 40px;
+    margin-bottom: 20px;  
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+.card-flip-container {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+[id^="card-flip-"] {
+    transition: 0.5s;
+    transform-style: preserve-3d;
+    position: relative;
+    height: 220px; 
+    width: 300px;
+}
+
+.flip {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid white;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+.card-custom {
+    height: 100%;
+    background: #e2d5f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+}
+
+.card-number {
+    font-size: 2rem;
+    color: #6a5acd;
+    font-weight: bold;
+}
+
+.img-fluid {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}

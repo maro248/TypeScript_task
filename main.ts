@@ -10,9 +10,8 @@ const prepare: IPrepare = {
     gameOverAudio: new Audio('./assets/audio/gameover.mp3')
 };
 
-// Background Music Settings
 prepare.fullTrack.loop = true;
-prepare.fullTrack.volume = 0.3; // Set to 30% so game sounds are louder
+prepare.fullTrack.volume = 0.3;
 
 const numofCards = 16;
 const tempNumbers: string[] = [];
@@ -37,7 +36,6 @@ const getRandomInt = (min: number, max: number): number => {
 const toggleFlip = (index: number) => {
     if (isLock) return;
 
-    // Start background music on the first click
     if (prepare.fullTrack.paused) {
         prepare.fullTrack.play().catch(e => console.log("Audio waiting for interaction"));
     }
@@ -105,14 +103,12 @@ const changeProgress = () => {
     const progressElement = document.getElementById('progress');
     if (progressElement) {
         progressElement.style.width = `${progress}%`;
-        // Percentage text removed for a cleaner look
     }
 };
 
 const checkFinish = () => {
     if (prepare.cards!.filter(card => !card.clickable).length === numofCards) {
         setTimeout(() => {
-            // background music keeps playing, only stop the small sounds
             stopAudio(prepare.gameOverAudio);
             prepare.gameOverAudio?.play();
         }, 500);
@@ -126,7 +122,6 @@ const stopAudio = (audio: HTMLAudioElement | undefined) => {
     }
 };
 
-// Initialization
 for (let index = 0; index < numofCards / 2; index++) {
     const commonProps = {
         src: `./assets/images/${index}.jpg`,
